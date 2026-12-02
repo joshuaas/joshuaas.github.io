@@ -39,7 +39,10 @@ Dir.mktmpdir('teaching-resources-') do |temporary|
     'assets/teaching/07/slides/进阶课件.pdf',
     'assets/teaching/07/board_notes/进阶板书.pdf',
     'assets/teaching/07/additional_materials/进阶补充阅读.pdf',
-    'assets/teaching/11/slides/生成模型.pdf'
+    'assets/teaching/11/slides/生成模型.pdf',
+    'assets/teaching/12/slides/大模型与Agent初探.pdf',
+    'assets/teaching/12/board_notes/Agent板书.pdf',
+    'assets/teaching/12/additional_materials/Agent延伸阅读.pdf'
   ]
   fixtures = downloads + [
     'assets/teaching/02/slides/ignore.txt',
@@ -67,13 +70,15 @@ Dir.mktmpdir('teaching-resources-') do |temporary|
   assert(chapters.first['resources']['slides'].first['title'] == '保留手动资源', 'Existing manual resources were lost')
   classification = chapters.find { |chapter| chapter['number'] == '05' }
   assert(classification['resources']['additional_materials'].size == 1 && classification['resources']['slides'].empty? && classification['resources']['board_notes'].empty?, 'Additional-materials-only chapter failed')
-  assert(chapters.map { |chapter| chapter['number'] } == (1..11).map { |number| format('%02d', number) }, 'Split chapters must have unique, sequential numbers')
+  assert(chapters.map { |chapter| chapter['number'] } == (1..12).map { |number| format('%02d', number) }, 'Chapters must have unique, sequential numbers')
   %w[06 07].each do |number|
     chapter = chapters.find { |item| item['number'] == number }
     assert(chapter['resources'].values.all? { |documents| documents.size == 1 && documents.first['file'].start_with?("/assets/teaching/#{number}/") }, 'Deep learning chapters must independently discover all resource types')
   end
   assert(chapters.find { |chapter| chapter['number'] == '08' }['resources'].values.all?(&:empty?), 'Empty chapter failed')
-  assert(chapters.find { |chapter| chapter['number'] == '11' }['resources']['slides'].first['title'] == '生成模型', 'Renumbered final chapter was not discovered')
+  assert(chapters.find { |chapter| chapter['number'] == '11' }['resources']['slides'].first['title'] == '生成模型', 'Chapter 11 resource was not discovered')
+  agents = chapters.find { |chapter| chapter['number'] == '12' }
+  assert(agents['resources'].values.all? { |documents| documents.size == 1 && documents.first['file'].start_with?('/assets/teaching/12/') }, 'Standalone Agent chapter must independently discover all resource types')
 
   html = File.read(File.join(destination, 'teaching/index.html'))
   assert(!html.include?('data-gallery') && !html.include?('自动播放') && !html.include?('左右滑动') && !html.include?('aria-roledescription="幻灯片"'), 'Stacked course sections must not render carousel controls or semantics')
@@ -86,7 +91,7 @@ Dir.mktmpdir('teaching-resources-') do |temporary|
   assert(html.include?('下载分类附加材料：分类补充阅读'), 'Additional-materials-only link missing from outline')
   assert(html.include?('附加材料 · 10 延伸 &amp;copy; 阅读'), 'Multiple additional materials were not individually named/escaped')
   additional_links = html.scan(/<a class="chapter-additional-download"[^>]*>(.*?)<\/a>/m).flatten
-  assert(additional_links.size == 5, 'Each additional material must have its own download row')
+  assert(additional_links.size == 6, 'Each additional material must have its own download row')
   ['2 补充阅读', '10 延伸 &amp;copy; 阅读', '分类补充阅读'].each do |title|
     assert(additional_links.any? { |link| link.include?("附加材料 · #{title}</span>") }, 'Additional material must display its entire title without the extension, even when alone')
   end
@@ -96,6 +101,8 @@ Dir.mktmpdir('teaching-resources-') do |temporary|
     assert(section.include?("<span>#{label}篇</span>") && section.include?("下载深度学习#{label}篇课件") && !section.include?(label == '基础' ? '进阶课件' : '基础课件'), 'Each deep learning chapter must render its own heading and downloads')
   end
   assert(!html.match?(/class="chapter-number">06\.[12]</), 'Former shared-chapter subtopic numbers must not render')
+  agent_section = html.match(/<article id="curriculum-card-agents".*?<\/article>/m).to_s
+  assert(agent_section.include?('<span class="chapter-number">12</span>') && agent_section.include?('大模型与Agent初探') && agent_section.include?('下载大模型与Agent初探课件') && !agent_section.include?('<h4>'), 'Standalone Agent card must render one numbered title and its own downloads')
   assert(!html.include?('未知章节') && !html.include?('ignore.txt'), 'Invalid files were listed')
   rendered_paths = html.scan(/href="([^"]+)"/).flatten.map { |url| URI::DEFAULT_PARSER.unescape(CGI.unescapeHTML(url)).force_encoding('UTF-8') }
   downloads.each do |path|

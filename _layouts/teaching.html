@@ -62,12 +62,12 @@
         {% for module in course.modules %}
         <article id="curriculum-card-{{ module.id }}" class="course-card module-panel" aria-label="{{ module.title }}">
           <div class="module-copy">
-            <h3>{{ module.title }}</h3>
+            <h3{% if module.chapters.size == 1 %} class="module-title-numbered"{% endif %}>{% if module.chapters.size == 1 %}<span class="chapter-number">{{ module.chapters.first.number }}</span>{% endif %}<span>{{ module.title }}</span></h3>
             <ul class="module-chapters">
               {% for chapter in module.chapters %}
               <li>
-                <h4><span class="chapter-number">{{ chapter.number }}</span><span>{{ chapter.outline_title }}</span></h4>
-                {% if chapter.description %}<p class="chapter-description">{{ chapter.description }}</p>{% endif %}
+                {% unless module.chapters.size == 1 %}<h4><span class="chapter-number">{{ chapter.number }}</span><span>{{ chapter.outline_title }}</span></h4>{% endunless %}
+                {% if chapter.description %}<p class="chapter-description">{{ chapter.description | newline_to_br }}</p>{% endif %}
                 <div class="chapter-downloads">
                   {% for resource_type in course.resource_types %}{% assign documents = chapter.resources[resource_type.id] %}{% for document in documents %}
                   <a{% if resource_type.id == 'additional_materials' %} class="chapter-additional-download"{% endif %} href="{{ document.file | relative_url | uri_escape | escape }}" download="{{ document.download_name | default: '' | escape }}" aria-label="下载{{ chapter.title }}{{ resource_type.title }}：{{ document.title | escape }}"><span class="download-label">{{ resource_type.title }}{% if resource_type.id == 'additional_materials' or documents.size > 1 %} · {{ document.title | escape }}{% endif %}</span><span class="download-arrow" aria-hidden="true">↓</span></a>
@@ -90,7 +90,7 @@
               {% for chapter in module.chapters %}
               <li><span class="chapter-number">{{ chapter.number }}</span><div>
                 <span>{{ chapter.outline_title }}</span>
-                {% if chapter.description %}<p class="chapter-description">{{ chapter.description }}</p>{% endif %}
+                {% if chapter.description %}<p class="chapter-description">{{ chapter.description | newline_to_br }}</p>{% endif %}
               </div></li>
               {% endfor %}
             </ol></div>

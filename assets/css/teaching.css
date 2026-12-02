@@ -115,6 +115,8 @@ html[data-theme="dark"] .teaching-content {
 .teaching-content .module-panel { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 36px; padding: 44px; min-height: 360px; background: var(--course-card); }
 .teaching-content .module-copy { min-width: 0; }
 .teaching-content .module-copy h3 { font-size: 48px; line-height: 1.25; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+.teaching-content .module-title-numbered { display: flex; align-items: baseline; gap: 14px; }
+.teaching-content .module-title-numbered > .chapter-number { flex: 0 0 auto; }
 .teaching-content .module-chapters { margin: 26px 0 0; padding: 0; list-style: none; }
 .teaching-content .module-chapters li { border-top: 1px solid var(--course-line); padding: 18px 0; }
 .teaching-content .module-chapters h4 { display: flex; gap: 14px; font-size: 26px; line-height: 1.5; font-weight: 500; text-wrap: balance; }

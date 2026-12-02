@@ -17,7 +17,7 @@ assets/teaching/
 │   │   └── 02 矩阵.pdf
 │   ├── board_notes/
 │   └── additional_materials/
-└── …                   # 03–11 使用同样的结构
+└── …                   # 03–12 使用同样的结构
 ```
 
 | 目录 | 章节 |
@@ -29,13 +29,14 @@ assets/teaching/
 | `05` | 分类 |
 | `06` | 深度学习基础篇 |
 | `07` | 深度学习进阶篇 |
-| `08` | 间隔理论 |
+| `08` | 间隔理论（选修） |
 | `09` | 模型集成 |
-| `10` | 聚类 |
-| `11` | 表征、重构及生成模型 |
+| `10` | 无监督学习基础篇 |
+| `11` | 扩散生成模型 |
+| `12` | 大模型与Agent初探 |
 
 - `slides` 为课件，`board_notes` 为板书，`additional_materials` 为附加材料。同一章、同一类型可以放多个文件；也可以只放板书或附加材料。
-- 深度学习简介分为两个独立章节：`06 基础篇` 使用 `assets/teaching/06/`，`07 进阶篇` 使用 `assets/teaching/07/`，各自支持 `slides`、`board_notes` 和 `additional_materials`。后续章节依次编号为 `08`–`11`。
+- 深度学习简介分为两个独立章节：`06 基础篇` 使用 `assets/teaching/06/`，`07 进阶篇` 使用 `assets/teaching/07/`，各自支持 `slides`、`board_notes` 和 `additional_materials`。后续章节依次编号为 `08`–`12`。
 - 例如将 PDF 放入 `assets/teaching/02/additional_materials/`，下一次构建会在第二章显示“附加材料”下载入口。每份附加材料单独占一行，即使只有一个文件也显示完整文件名（不含扩展名）；长文件名自动换行。空目录不产生按钮，不需要 `.gitkeep`。
 - 页面标题使用不含扩展名的文件名；中文、空格和 `.PDF` 大写扩展名均可。下载时保留原文件名。
 - 文件按名称自然排序，例如 `01 内容.pdf`、`02 内容.pdf`、`10 内容.pdf`。

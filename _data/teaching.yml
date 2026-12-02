@@ -5,7 +5,7 @@ instructor: 杨智勇
 institution: 中国科学院大学
 # PDFs in this directory are discovered at build time; see _docs/teaching-resources.md.
 resource_directory: assets/teaching
-# Course copy follows 第一章绪论, pages 3–5, 7, 10 and 91.
+# Overview copy follows 第一章绪论, pages 3–5, 7, 10 and 91; chapter copy follows instructor updates.
 features:
   - id: mathematics
     title: 数学基础串讲
@@ -76,40 +76,52 @@ modules:
       - number: "05"
         title: 分类
         outline_title: 分类
-        description: 介绍分类任务的建模方法与基本原理。
+        description: 介绍分类相关的统计原理、基于梯度的优化算法及其物理实质。
   - id: models
     title: 深度学习简介
     chapters:
       - number: "06"
         title: 深度学习基础篇
         outline_title: 基础篇
-        description: 介绍 MLP 基础模型与 BP 算法。
+        description: 生物学原理如何启发非线性模型设计？本章从神经突触模型出发导出多层感知机模型，利用矩阵求导规则导出反向传播规则，并介绍深度学习的广义正则化原则及诱导偏差。
       - number: "07"
         title: 深度学习进阶篇
         outline_title: 进阶篇
-        description: 介绍高维数据、时序数据和图数据对应的深度学习方法，以及表格大模型与物理启发模型。
+        description: |-
+          如何针对具体科学领域中的不同数据设计深度学习网络？
+          1）高维数据、时序数据和图数据对应的深度学习/大模型方法；
+          2）讲解 AlphaFold、AlphaFold2 及其他具有代表性的化学、生物领域应用；
+          3）针对表格小数据的表格大模型；
+          4）针对物理数据的物理启发模型。
   - id: strategies
     title: 有监督学习进阶原理
     chapters:
       - number: "08"
-        title: 间隔理论
-        outline_title: 间隔理论
-        description: 介绍间隔理论及其在学习算法中的作用。
+        title: 间隔理论（选修）
+        outline_title: 间隔理论（选修）
+        description: 介绍间隔理论及其在深度学习中的应用。
       - number: "09"
         title: 模型集成
         outline_title: 模型集成
-        description: 介绍模型集成的基本思想与方法。
+        description: 多个模型如何产生比单模型更好的结果？本章主要介绍传统模型集成的 Bagging/Boosting 原则。在此基础上，探索大模型时代的延伸，讲解 DeepSeek-MoE。最后，对大模型推理中 Test-time Scaling 涉及的集成思想进行简要介绍。
   - id: unsupervised
     title: 无监督学习中的原理
     chapters:
       - number: "10"
-        title: 聚类
-        outline_title: 聚类
-        description: 介绍聚类任务的基本思想与方法。
+        title: 无监督学习基础篇
+        outline_title: 基础篇
+        description: 依据对比及重构准则，梳理 SOTA 的对比学习、聚类及生成模型。
       - number: "11"
-        title: 表征、重构及生成模型
-        outline_title: 表征、重构及生成模型
-        description: 介绍数据表征、重构与生成模型的基本原理。
+        title: 扩散生成模型
+        outline_title: 扩散生成模型
+        description: 从物理、随机微分方程视角讲解扩散生成模型。
+  - id: agents
+    title: 大模型与Agent初探
+    chapters:
+      - number: "12"
+        title: 大模型与Agent初探
+        outline_title: 大模型与Agent初探
+        description: 介绍大模型与 Agent 的主要训练、推理技术。
 # Each chapter supports multiple files in all categories, including automatically discovered PDFs.
 # Explicit resources above remain available for custom titles or files outside resource_directory.
 resource_types:

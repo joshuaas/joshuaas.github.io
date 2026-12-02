@@ -21,6 +21,15 @@
   <g stroke="#a4cae9" stroke-width="2" stroke-dasharray="8 7"><path class="margin-upper" d="M50 300 375 70" transform="translate(-40 -40)"/><path class="margin-lower" d="M50 300 375 70" transform="translate(40 40)"/></g>
   <path class="margin-boundary" d="M50 300 375 70" stroke="url(#module-{{ include.module }}-ink)" stroke-width="6"/>
   <g fill="#63a9de"><circle cx="98" cy="178" r="13"/><circle cx="180" cy="90" r="13"/><circle cx="278" cy="90" r="13"/></g><g fill="#b6d5ec"><circle cx="198" cy="300" r="13"/><circle cx="338" cy="222" r="13"/><circle cx="395" cy="200" r="13"/></g>
+  {% elsif include.module == 'agents' %}
+  <path d="M240 70C325 70 385 110 385 195S325 330 240 330 95 280 95 195 155 70 240 70Z" stroke="#bad8ed" stroke-width="3"/>
+  <g class="network-signals" stroke="#187ac6" stroke-width="4" stroke-linecap="round"><path pathLength="100" d="M240 70C325 70 385 110 385 195S325 330 240 330 95 280 95 195 155 70 240 70Z"/></g>
+  <g stroke="#bad8ed" stroke-width="2"><path d="M240 98V145M123 195H175M305 195H357M240 255V302"/></g>
+  <rect x="175" y="145" width="130" height="110" rx="26" fill="#e3f1fb" stroke="#9cc7e8" stroke-width="2"/>
+  <g stroke="#69a9d8" stroke-width="2"><path d="M207 177 240 200 273 177M207 223 240 200 273 223"/></g>
+  <g class="network-layer layer-hidden-one" fill="url(#module-{{ include.module }}-ink)"><circle cx="207" cy="177" r="8"/><circle cx="207" cy="223" r="8"/><circle cx="240" cy="200" r="11"/><circle cx="273" cy="177" r="8"/><circle cx="273" cy="223" r="8"/></g>
+  <g fill="url(#module-{{ include.module }}-ink)" stroke="#f7fbff" stroke-width="3"><circle cx="240" cy="70" r="28"/><circle cx="385" cy="195" r="28"/><circle cx="240" cy="330" r="28"/><circle cx="95" cy="195" r="28"/></g>
+  <g stroke="#f7fbff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M230 64h20M230 72h14M377 187l-8 8 8 8M393 187l8 8-8 8M230 330l7 7 13-14M87 187h16v16H87Z"/></g>
   {% else %}
   <g class="cluster-regions" fill="#c7e2f6"><circle cx="112" cy="120" r="53"/><circle cx="350" cy="125" r="66"/><circle cx="248" cy="298" r="65"/></g>
   <g class="cluster-points" fill="#2b86cd">
