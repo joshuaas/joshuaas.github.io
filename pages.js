@@ -162,7 +162,7 @@ function studentCard(s,alum,index){
  return `<article>${photo}<div class="student-name"><h3>${name}${alternate}</h3>${role?`<p>${escapeText(role)}</p>`:''}</div>${list}</article>`;
 }
 function students(){
- return `<div class="stack">${['current','alumni'].map((group,i)=>`<section class="panel people"><h2>${i?t('Alumni','协助指导毕业生'):t('Current Students','（协助）指导在读学生')}</h2><div class="people-grid ${group}">${ABOUT.students[group].map((s,j)=>studentCard(s,i,j)).join('')}</div></section>`).join('')}</div>`;
+ return `<div class="stack">${['current','alumni'].map((group,i)=>`<section class="panel people"><h2>${i?t('Co-Supervised Graduates','协助指导毕业生'):t('(Co-)Supervised Current Students','（协助）指导在读学生')}</h2><div class="people-grid ${group}">${ABOUT.students[group].map((s,j)=>studentCard(s,i,j)).join('')}</div></section>`).join('')}</div>`;
 }
 function talks(){
  return `<div class="talk-grid">${ABOUT.talks.map((d,i)=>{
