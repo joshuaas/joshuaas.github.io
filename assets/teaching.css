@@ -356,8 +356,7 @@ html[data-theme=dark] .teaching-content .logo-emblem{filter:sepia(.95) saturate(
 html[data-theme=dark] .teaching-content .course-bands{filter:none}
 @media(min-width:981px) and (max-width:1150px){.teaching-content .course-hero{padding-inline:26px}.teaching-content #course-title{font-size:38px}}
 
-/* The PNG remains intact. Tint only the inline teaching figure, with the
-   unfiltered high-resolution image available in the zoom viewer. */
+/* Both views share the same image. Only tint the inline figure. */
 .teaching-content .map-card{
   padding:clamp(10px,1.45vw,18px);
   background:linear-gradient(120deg,var(--course-tint),var(--panel) 48%,var(--course-blush))
@@ -368,6 +367,11 @@ html[data-theme=dark] .teaching-content .course-bands{filter:none}
 }
 .map-canvas img{width:100%;height:auto;display:block;filter:url(#map-day)}
 html[data-theme=dark] .map-canvas img{filter:url(#map-night)}
+.map-canvas .map-status{position:absolute;inset:0;display:grid;place-items:center;background:var(--course-paper);color:var(--course-blue)}
+.map-canvas .map-status:not([hidden]) + .map-lanes{visibility:hidden}
+.teaching-content .map-canvas:disabled{cursor:progress}
+.teaching-content .map-canvas:not(:disabled) .map-status{cursor:pointer;text-decoration:underline}
+.teaching-content .map-actions button:disabled{opacity:.55;cursor:default}
 .map-canvas .map-lanes{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;color:var(--primary)}
 .map-lanes g{opacity:0;transition:opacity .45s}
 .map-lanes g.is-current{opacity:1}

@@ -30,7 +30,8 @@ function courseMap(){
   <div class="map-actions"><button type="button" data-map-play>${icon('pause')}暂停</button><button type="button" data-map-open>${icon('expand')}放大原图</button></div></div>
   <figure class="course-card map-card">
    <button class="map-canvas" type="button" data-map-open aria-label="放大查看科学研究中的机器学习方法课程思维导图" aria-haspopup="dialog">
-    <img src="${asset('course-map.png')}" alt="科学问题与学习任务的双向联系，涵盖统计决策、神经网络、模型集成、扩散生成和科研智能体" width="5760" height="3240" loading="lazy" decoding="async">
+    <img src="${asset('course-map.webp')}" alt="科学问题与学习任务的双向联系，涵盖统计决策、神经网络、模型集成、扩散生成和科研智能体" width="3200" height="1800" loading="eager" decoding="async">
+    <span class="map-status" role="status" hidden></span>
     <svg class="map-lanes" viewBox="0 0 4256 2394" aria-hidden="true" fill="none">
      <defs>
       <filter id="map-day" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix values=".1 .9 0 0 0 .58 .42 0 0 0 -.13 .13 1 0 0 0 0 0 1 0"/></filter>
@@ -55,8 +56,20 @@ function courseMap(){
 function mountCourseMap(signal){
  const root=$('mindmap'),figure=root.querySelector('.map-card'),img=figure.querySelector('img');
  const play=root.querySelector('[data-map-play]'),dialog=$('map-zoom'),view=dialog.querySelector('.map-viewport'),full=view.querySelector('img');
+ const canvas=figure.querySelector('.map-canvas'),status=canvas.querySelector('.map-status');
+ const enlarge=root.querySelector('.map-actions [data-map-open]'),openLabel=canvas.getAttribute('aria-label');
  const on=(el,event,fn)=>el.addEventListener(event,fn,{signal});
  let auto=!reduced.matches,index=0,visible=false,timer;
+ function imageState(){
+  const ready=img.complete&&img.naturalWidth>0;
+  const failed=img.complete&&!ready;
+  status.hidden=ready;
+  status.textContent=failed?'导图加载失败，点击重试':'正在加载思维导图…';
+  canvas.setAttribute('aria-label',ready?openLabel:status.textContent);
+  canvas.disabled=!img.complete;
+  play.disabled=enlarge.disabled=!ready;
+  sync();
+ }
  function sync(){
   clearTimeout(timer);
   const running=auto&&visible&&!document.hidden&&!dialog.open&&img.complete&&img.naturalWidth;
@@ -77,12 +90,13 @@ function mountCourseMap(signal){
  },{threshold:0}):null;
  if(observe)observe.observe(figure);else visible=true;
  signal.addEventListener('abort',()=>{observe?.disconnect();clearTimeout(timer)},{once:true});
- on(img,'load',sync);on(document,'visibilitychange',sync);
+ on(img,'load',imageState);on(img,'error',imageState);
+ on(document,'visibilitychange',sync);
  on(reduced,'change',()=>{auto=!reduced.matches;sync()});
  on(figure,'focusin',e=>{if(e.target.closest('#map-note')){auto=false;sync()}});
  on(play,'click',()=>{auto=!auto;sync()});
  on(dialog,'close',sync);
- sync();
+ imageState();
 
  // Zooming the original file maintains the point under the user's pointer.
  let zoom=1,drag;
@@ -107,6 +121,10 @@ function mountCourseMap(signal){
   if(!btn)return;
   if(btn.hasAttribute('data-route')){auto=false;show(Number(btn.dataset.route))}
   if(btn.hasAttribute('data-map-open')){
+   if(!img.naturalWidth){
+    if(img.complete){img.src=img.src;imageState()}
+    return;
+   }
    const r=img.getBoundingClientRect(),pointed=btn.classList.contains('map-canvas')&&e.detail;
    full.src=img.src;dialog.showModal();sync();
    if(pointed)sizeMap(innerWidth<720?4:2,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
