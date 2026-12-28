@@ -59,8 +59,11 @@ const fireworks={count:3,stagger:540,repeat:13500,sparks:23};
 function newsList(records){
   return `<ol class="timeline">${records.map(r=>{
     const idx=ABOUT.news.indexOf(r);
-    const d=new Date(r.date+' 00:00:00 GMT'),date=d.toISOString().slice(0,10);
-    let txt=escapeText(t(r.text,LOCALE.news[idx])).replace(/Transactions on Machine Learning Research/g,idx===3?'TMLR':'Transactions on Machine Learning Research').replace(/\b(ICML 2027|ICLR 2027|NeurIPS \d{4}|ICML \d{4}|CVPR \d{4}|IEEE TPAMI|AAAI|TMLR|Information Fusion|Neural Networks)\b/g,'<strong>$1</strong>');
+    const monthOnly=/^[A-Z][a-z]{2} \d{4}$/.test(r.date);
+    const day=monthOnly?r.date.replace(' ',' 1, '):r.date;
+    const date=new Date(day+' 00:00:00 GMT').toISOString().slice(0,monthOnly?7:10);
+    let txt=escapeText(t(r.text,LOCALE.news[idx])).replace(/Transactions on Machine Learning Research/g,'TMLR').replace(/\b(ICML 2027|ICLR 2027|NeurIPS \d{4}|ICML \d{4}|CVPR \d{4}|IEEE TPAMI|AAAI|TMLR|Information Fusion|Neural Networks)\b/g,'<strong>$1</strong>');
+    if(r.filter)txt=`<a href="${escapeText(url('publications',r.filter))}">${txt}</a>`;
     const hot=idx>=0&&idx<fireworks.count;
     return `<li${hot?' class="celebrate"':''}>${hot?`<button class="spark" type="button" data-spark="${idx}" aria-label="${t('Replay fireworks','重放烟花')} · ${r.date}">${icon('sparkle')}<canvas width="160" height="160" aria-hidden="true"></canvas></button>`:''}<time datetime="${date}">${t(r.date,date.replaceAll('-','.'))}</time><div>${txt}</div></li>`;
   }).join('')}</ol>`;
@@ -102,8 +105,9 @@ function awardBadge(p){
 }
 function paper(p){
  const id=PAPERS.indexOf(p);
+ const stamp=p.accepted?t('Accepted','已录用'):venueMark[p.venue]||'CCF-A';
  const links=[['pdf',/\.pdf(?:$|[?#])|arxiv\.org\/pdf/.test(p.pdf)?'PDF':t('Paper','论文'),'file'],['code',t('Code','代码'),'github'],['project',t('Project','项目主页'),'globe'],['rednote',t('Rednote','小红书'),'link']];
- return `<article id="${keyOf(p)}" class="paper tone-${p.venue==='TPAMI'?'indigo':p.venue==='ICML'?'blue':p.venue==='NeurIPS'?'pink':p.type==='Journal'?'iris':'rose'}" lang="en"><div class="stamp"><div class="venue ${p.type.toLowerCase()}">${escapeText(p.venue==='MM'?'ACM MM':p.venue)}</div><span class="stamp-year" title="${t('Classification or impact factor as listed on the original homepage','沿用原主页标注的分级或影响因子')}">${venueMark[p.venue]||'CCF-A'}</span>${p.award?awardBadge(p):`<span class="edition">${p.year}</span>`}</div>
+ return `<article id="${keyOf(p)}" class="paper tone-${p.venue==='TPAMI'?'indigo':p.venue==='ICML'?'blue':p.venue==='NeurIPS'?'pink':p.type==='Journal'?'iris':'rose'}" lang="en"><div class="stamp"><div class="venue ${p.type.toLowerCase()}">${escapeText(p.venue==='MM'?'ACM MM':p.venue)}</div><span class="stamp-year" title="${p.accepted?stamp:t('Classification or impact factor as listed on the original homepage','沿用原主页标注的分级或影响因子')}">${stamp}</span>${p.award?awardBadge(p):`<span class="edition">${p.year}</span>`}</div>
  <div class="paper-info"><h3>${ext(p.pdf,escapeText(p.title))}</h3><div class="authors">${authorList(p)}</div><div class="source">${escapeText(p.fullVenue)}, <span>${p.year}</span></div>
  <div class="actions"><button class="act bib" type="button" data-action="bib" aria-controls="cite-${id}" aria-expanded="false">${icon('quote')}BibTeX</button>${links.map(([k,s,ic])=>p[k]?ext(p[k],icon(ic)+s,'act'):'').join('')}</div>
  <div class="citation" id="cite-${id}" hidden><button type="button" class="act copy" data-action="copy" data-id="${id}">${icon('copy')}${t('Copy','复制')}</button><pre><code>${escapeText(p.bib)}</code></pre></div></div></article>`;

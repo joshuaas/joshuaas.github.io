@@ -73,6 +73,20 @@ const ABOUT = {
   ],
   "news": [
     {
+      "date": "Dec 2026",
+      "text": "Four papers accepted at ICLR 2027.",
+      "covers": [
+        "paper:chen2027many",
+        "paper:hua2027compare",
+        "paper:zhong2027learn",
+        "paper:wang2027curvek"
+      ],
+      "filter": {
+        "venue": "ICLR",
+        "year": 2027
+      }
+    },
+    {
       "date": "Oct 21, 2026",
       "text": "I will serve as a Senior Area Chair for ICML 2027."
     },
@@ -713,6 +727,70 @@ const ABOUT = {
 };
 
 const PAPERS = [
+  {
+    "title": "Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion",
+    "authors": "Duoyou Chen, Qianqian Xu, Shilong Bao, Zhiyong Yang, Qingming Huang",
+    "year": 2027,
+    "venue": "ICLR",
+    "fullVenue": "International Conference on Learning Representations",
+    "bib": "@inproceedings{chen2027many,\n  title = {{Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion}},\n  author = {Chen, Duoyou and Xu, Qianqian and Bao, Shilong and Yang, Zhiyong and Huang, Qingming},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://arxiv.org/abs/2612.32394}\n}",
+    "pdf": "https://arxiv.org/abs/2612.32394",
+    "code": "https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution",
+    "award": "",
+    "rate": "",
+    "project": "",
+    "rednote": "",
+    "type": "Conference",
+    "accepted": true
+  },
+  {
+    "title": "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling",
+    "authors": "Cong Hua, Qianqian Xu, Zitai Wang, Zhiyong Yang, Shilong Bao, Linchao Zhang, Qingming Huang",
+    "year": 2027,
+    "venue": "ICLR",
+    "fullVenue": "International Conference on Learning Representations",
+    "bib": "@inproceedings{hua2027compare,\n  title = {{Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling}},\n  author = {Hua, Cong and Xu, Qianqian and Wang, Zitai and Yang, Zhiyong and Bao, Shilong and Zhang, Linchao and Huang, Qingming},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://arxiv.org/abs/2610.18583}\n}",
+    "pdf": "https://arxiv.org/abs/2610.18583",
+    "code": "",
+    "award": "",
+    "rate": "",
+    "project": "",
+    "rednote": "",
+    "type": "Conference",
+    "accepted": true
+  },
+  {
+    "title": "Learn Only What Helps: Task-Prioritized Distillation from Heterogeneous Teachers for 2D Molecular Property Prediction",
+    "authors": "Yujie Zhong, Zhiyong Yang, Shilong Bao, Zitai Wang, Qianqian Xu, Qingming Huang",
+    "year": 2027,
+    "venue": "ICLR",
+    "fullVenue": "International Conference on Learning Representations",
+    "bib": "@inproceedings{zhong2027learn,\n  title = {{Learn Only What Helps: Task-Prioritized Distillation from Heterogeneous Teachers for 2D Molecular Property Prediction}},\n  author = {Zhong, Yujie and Yang, Zhiyong and Bao, Shilong and Wang, Zitai and Xu, Qianqian and Huang, Qingming},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://openreview.net/forum?id=1HbtexNVt0}\n}",
+    "pdf": "https://openreview.net/forum?id=1HbtexNVt0",
+    "code": "https://github.com/yuuu37/FORTE",
+    "award": "",
+    "rate": "",
+    "project": "",
+    "rednote": "",
+    "type": "Conference",
+    "accepted": true
+  },
+  {
+    "title": "CurveK: Throughput-Curve Estimation for Batched Speculative Decoding",
+    "authors": "Guanghui Wang, Ting Ma, Zhiyong Yang, Zitai Wang, Meizhen Liu, Jinfeng Li, Longtao Huang, Hui Xue, Haiwen Hong, Qianqian Xu, Qingming Huang",
+    "year": 2027,
+    "venue": "ICLR",
+    "fullVenue": "International Conference on Learning Representations",
+    "bib": "@inproceedings{wang2027curvek,\n  title = {{CurveK: Throughput-Curve Estimation for Batched Speculative Decoding}},\n  author = {Wang, Guanghui and Ma, Ting and Yang, Zhiyong and Wang, Zitai and Liu, Meizhen and Li, Jinfeng and Huang, Longtao and Xue, Hui and Hong, Haiwen and Xu, Qianqian and Huang, Qingming},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://arxiv.org/abs/2612.05252}\n}",
+    "pdf": "https://arxiv.org/abs/2612.05252",
+    "code": "https://github.com/Alibaba-VELLDEPTH/CurveK",
+    "award": "",
+    "rate": "",
+    "project": "",
+    "rednote": "",
+    "type": "Conference",
+    "accepted": true
+  },
   {
     "title": "DirMixE: Harnessing Test Agnostic Long-tail Recognition with Hierarchical Label Variations",
     "authors": "Zhiyong Yang, Qianqian Xu, Sicong Li, Zitai Wang, Xiaochun Cao, Qingming Huang",
@@ -2007,6 +2085,7 @@ const PAPERS = [
 
 const LOCALE = {
   "news": [
+    "四篇论文获 ICLR 2027 录用。",
     "受邀担任 ICML 2027 高级领域主席。",
     "两篇论文获 NeurIPS 2026 录用。",
     "受邀担任 ICLR 2027 高级领域主席。",
