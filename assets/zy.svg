@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="insignia" viewBox="0 0 94 64" aria-hidden="true">
+<defs><linearGradient id="nib" x1=".2" y1=".25" x2=".75" y2="1"><stop stop-color="#7458fa"/><stop offset=".45" stop-color="#a069ed"/><stop offset="1" stop-color="#f18ec5"/></linearGradient><linearGradient id="inkline" x1="0" y1=".8" x2="1" y2=".15"><stop stop-color="var(--ink1)"/><stop offset=".46" stop-color="var(--ink2)"/><stop offset="1" stop-color="var(--ink3)"/></linearGradient></defs>
+<g fill="url(#nib)">
+<path d="M7 20C2 18 19 12 34 9 52 5 59 5 56 10 55 12 47 17 41 21L15 41C9 46 10 46 20 43Q54 33 80 34C52 37 41 40 15 49C6 52 3 50 6 46Q11 39 46 13Q51 10 45 11Q22 14 7 20Z"/>
+<path d="M37 15Q33 16 36 23Q40 34 48 33C56 32 66 21 74 14C60 39 39 63 27 60C22 58 30 49 48 44C31 47 19 58 26 62C37 68 60 48 79 15C86 4 83 2 77 8C66 19 54 31 49 30Q42 30 39 16Q39 13 37 15Z"/>
+<path d="M21 31Q41 25 59 25Q39 28 24 33C20 34 18 32 21 31ZM65 42C74 40 84 39 92 40Q77 40 62 45Z"/></g></svg>
